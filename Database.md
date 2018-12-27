@@ -68,7 +68,10 @@
 
 ```javascript
 {
-  name: String
+  name: String,
+  description: String,
+  img: String,
+  price: Number // €
 }
 ```
 

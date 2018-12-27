@@ -61,3 +61,44 @@
   }],
 }
 ```
+
+## Contact
+
+```javascript
+{
+  name: String,
+  phones: [{
+    phone: String,
+    valid: Boolean
+  }],
+  socials: {
+    facebook: String,
+    skype: String,
+    github: String,
+    twitter: String
+  },
+  mails: {
+    sinfo: String,
+    ist: String,
+    personal: {
+      mail: String,
+      valid: Boolean
+    },
+    professional: {
+      mail: String,
+      valid: Boolean
+    }
+  }
+}
+```
+
+## Event
+
+```javascript
+{
+  name: String,
+  begin: Date,
+  end: Date,
+  themes: [String]
+}
+```

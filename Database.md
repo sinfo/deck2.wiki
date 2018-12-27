@@ -1,4 +1,4 @@
-```json
+```javascript
 {
 this: Number,
 is: Boolean,

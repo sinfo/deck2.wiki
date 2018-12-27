@@ -42,7 +42,7 @@
   participations: [{
     event: Event
     member: String,
-    status: [ 'SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED' ]
+    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED']
     billing: Billing
     package: {
       advertising: {
@@ -143,5 +143,77 @@
     seen: Boolean
   }]
   posted: Date
+}
+```
+
+## PackageTemplate
+
+```javascript
+{
+  name: String,
+  advertising: {
+    items: [{
+      item: AdvertisingItem,
+      size: String
+    }],
+    package: ['min', 'med', 'max', 'exclusive', 'partnership']
+  },
+  price: Number,
+  curricula: Boolean,
+  days: Number
+}
+```
+
+## Post
+
+```javascript
+{
+  event: Event,
+  member: String,
+  text: String,
+  posts: [Post],
+  posted: Date,
+  updated: Date
+}
+```
+
+## MainPost
+
+This is a mongo discriminator from Post, and contains the following extra keys:
+
+```javascript
+{
+  kind: { type: String, required: true },
+  status: ['APPROVED', 'REVIEWED', 'PENDING']
+}
+```
+
+## Speaker
+
+```javascript
+{
+  name: String,
+  contacts: [Contact],
+  title: String,
+  description: String,
+  information: String,
+  img: String,
+  posts: [MainPost],
+  participations: [{
+    event: Event,
+    member: String,
+    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    imgs: {
+      speaker: [{
+          img: String,
+          public: Boolean
+      }],
+      company: [{
+          img: String,
+          public: Boolean
+      }],
+    },
+    feedback: String
+  }]
 }
 ```

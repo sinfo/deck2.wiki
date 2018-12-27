@@ -151,12 +151,12 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   img: String,
   site: String,
   contacts: [Contact],
-  posts: [Communication],
   participations: [{
     event: Event
     member: String,
-    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED']
-    billing: Billing
+    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    posts: [Communication],
+    billing: Billing,
     package: {
       advertising: {
         items: [{
@@ -197,11 +197,11 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   description: String,
   information: String,
   img: String,
-  posts: [Communication],
   participations: [{
     event: Event,
     member: String,
     status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    posts: [Communication],
     imgs: {
       speaker: [{
           img: String,

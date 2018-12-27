@@ -129,14 +129,16 @@
 }
 ```
 
-## MainPost
+## Communication
 
 This is a mongo discriminator from Post, and contains the following extra keys:
 
 ```javascript
 {
-  kind: { type: String, required: true },
-  status: ['APPROVED', 'REVIEWED', 'PENDING']
+  kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
+  status: ['APPROVED', 'REVIEWED', 'PENDING'],
+  contact: Contact,
+  meeting: Meeting
 }
 ```
 
@@ -149,7 +151,7 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   img: String,
   site: String,
   contacts: [Contact],
-  posts: [MainPost],
+  posts: [Communication],
   participations: [{
     event: Event
     member: String,
@@ -195,7 +197,7 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   description: String,
   information: String,
   img: String,
-  posts: [MainPost],
+  posts: [Communication],
   participations: [{
     event: Event,
     member: String,
@@ -236,7 +238,7 @@ This is a mongo discriminator from Post, and contains the following extra keys:
 {
   event: Event,
   member: Member,
-  post: MainPost,
+  post: Communication,
   subposts: Boolean
 }
 ```

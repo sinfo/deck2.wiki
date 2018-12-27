@@ -102,3 +102,46 @@
   themes: [String]
 }
 ```
+
+## Meeting
+
+```javascript
+{
+  begin: Date,
+  end: Date,
+  place: String,
+  kind: ['TEAM', 'SINFO', 'COMPANY'],
+  participants: [Contact]
+}
+```
+
+## Member
+
+```javascript
+{
+  name: String,
+  img: String,
+  participations: [{
+    event: Event,
+    role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
+    team: Team
+  }],
+  contact: Contact,
+  auth: String
+}
+```
+
+## Notification
+
+```javascript
+{
+  post: Post,
+  member: Member,
+  description: String,
+  targets: [{
+    member: Member,
+    seen: Boolean
+  }]
+  posted: Date
+}
+```

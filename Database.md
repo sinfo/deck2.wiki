@@ -1,8 +1,92 @@
+## Event
+
+```javascript
+{
+  name: String,
+  begin: Date,
+  end: Date,
+  themes: [String]
+}
+```
+
+## Contact
+
+```javascript
+{
+  name: String,
+  phones: [{
+    phone: String,
+    valid: Boolean
+  }],
+  socials: {
+    facebook: String,
+    skype: String,
+    github: String,
+    twitter: String
+  },
+  mails: {
+    sinfo: String,
+    ist: String,
+    personal: {
+      mail: String,
+      valid: Boolean
+    },
+    professional: {
+      mail: String,
+      valid: Boolean
+    }
+  }
+}
+```
+
+## Team
+
+```javascript
+{
+  event: Event,
+  name: String
+}
+```
+
+## Member
+
+```javascript
+{
+  name: String,
+  img: String,
+  participations: [{
+    event: Event,
+    role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
+    team: Team
+  }],
+  contact: Contact,
+  auth: String
+}
+```
+
 ## AdvertisingItem
 
 ```javascript
 {
   name: String
+}
+```
+
+## PackageTemplate
+
+```javascript
+{
+  name: String,
+  advertising: {
+    items: [{
+      item: AdvertisingItem,
+      size: String
+    }],
+    package: ['min', 'med', 'max', 'exclusive', 'partnership']
+  },
+  price: Number,
+  curricula: Boolean,
+  days: Number
 }
 ```
 
@@ -26,6 +110,30 @@
     emission: Date,
     notes: String
   }
+}
+```
+
+## Post
+
+```javascript
+{
+  event: Event,
+  member: String,
+  text: String,
+  posts: [Post],
+  posted: Date,
+  updated: Date
+}
+```
+
+## MainPost
+
+This is a mongo discriminator from Post, and contains the following extra keys:
+
+```javascript
+{
+  kind: { type: String, required: true },
+  status: ['APPROVED', 'REVIEWED', 'PENDING']
 }
 ```
 
@@ -62,47 +170,6 @@
 }
 ```
 
-## Contact
-
-```javascript
-{
-  name: String,
-  phones: [{
-    phone: String,
-    valid: Boolean
-  }],
-  socials: {
-    facebook: String,
-    skype: String,
-    github: String,
-    twitter: String
-  },
-  mails: {
-    sinfo: String,
-    ist: String,
-    personal: {
-      mail: String,
-      valid: Boolean
-    },
-    professional: {
-      mail: String,
-      valid: Boolean
-    }
-  }
-}
-```
-
-## Event
-
-```javascript
-{
-  name: String,
-  begin: Date,
-  end: Date,
-  themes: [String]
-}
-```
-
 ## Meeting
 
 ```javascript
@@ -112,79 +179,6 @@
   place: String,
   kind: ['TEAM', 'SINFO', 'COMPANY'],
   participants: [Contact]
-}
-```
-
-## Member
-
-```javascript
-{
-  name: String,
-  img: String,
-  participations: [{
-    event: Event,
-    role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
-    team: Team
-  }],
-  contact: Contact,
-  auth: String
-}
-```
-
-## Notification
-
-```javascript
-{
-  post: Post,
-  member: Member,
-  description: String,
-  targets: [{
-    member: Member,
-    seen: Boolean
-  }]
-  posted: Date
-}
-```
-
-## PackageTemplate
-
-```javascript
-{
-  name: String,
-  advertising: {
-    items: [{
-      item: AdvertisingItem,
-      size: String
-    }],
-    package: ['min', 'med', 'max', 'exclusive', 'partnership']
-  },
-  price: Number,
-  curricula: Boolean,
-  days: Number
-}
-```
-
-## Post
-
-```javascript
-{
-  event: Event,
-  member: String,
-  text: String,
-  posts: [Post],
-  posted: Date,
-  updated: Date
-}
-```
-
-## MainPost
-
-This is a mongo discriminator from Post, and contains the following extra keys:
-
-```javascript
-{
-  kind: { type: String, required: true },
-  status: ['APPROVED', 'REVIEWED', 'PENDING']
 }
 ```
 
@@ -215,5 +209,31 @@ This is a mongo discriminator from Post, and contains the following extra keys:
     },
     feedback: String
   }]
+}
+```
+
+## Notification
+
+```javascript
+{
+  post: Post,
+  member: Member,
+  description: String,
+  targets: [{
+    member: Member,
+    seen: Boolean
+  }]
+  posted: Date
+}
+```
+
+## Subscription
+
+```javascript
+{
+  event: Event,
+  member: Member,
+  post: MainPost,
+  subposts: Boolean
 }
 ```

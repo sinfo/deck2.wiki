@@ -6,6 +6,32 @@
   begin: Date,
   end: Date,
   themes: [String]
+  id: Number, // ex: SINFO 26 has id 26
+  teams: [Team]
+}
+```
+
+## Team
+
+```javascript
+{
+  name: String,
+  members: [{
+    member: Member, 
+    role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
+  }]
+}
+
+```
+
+## Member
+
+```javascript
+{
+  name: String,
+  img: String,
+  istid: String
+  contact: Contact
 }
 ```
 
@@ -22,45 +48,14 @@
     facebook: String,
     skype: String,
     github: String,
-    twitter: String
+    twitter: String,
+    linkedin: String
   },
-  mails: {
-    sinfo: String,
-    ist: String,
-    personal: {
+  mails: [{
       mail: String,
+      personal: Boolean
       valid: Boolean
-    },
-    professional: {
-      mail: String,
-      valid: Boolean
-    }
-  }
-}
-```
-
-## Team
-
-```javascript
-{
-  event: Event,
-  name: String
-}
-```
-
-## Member
-
-```javascript
-{
-  name: String,
-  img: String,
-  participations: [{
-    event: Event,
-    role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
-    team: Team
   }],
-  contact: Contact,
-  auth: String
 }
 ```
 

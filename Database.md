@@ -8,7 +8,8 @@
   themes: [String]
   id: Number, // ex: SINFO 26 has id 26
   teams: [Team],
-  packages: [Package] // templates
+  packages: [{ template: Package, available: Boolean }], // templates
+  items: [{ item: Item, available: Number }]
 }
 ```
 
@@ -94,16 +95,11 @@
     receipt: Boolean,
     payed: Boolean
   },
-  info: {
-    name: String,
-    contact: Contact,
-    address: String,
-    tin: String, // tax identification number (NIF)
-    value: Number, // €
-    invoiceNumber: String,
-    emission: Date,
-    notes: String
-  }
+  employer: CompanyRep,
+  value: Number, // €
+  invoiceNumber: String,
+  emission: Date,
+  notes: String
 }
 ```
 
@@ -151,27 +147,20 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   img: String,
   site: String,
   employers: [CompanyRep],
+  billingInfo: {
+    name: String,
+    address: String,
+    tin: String, // tax identification number (NIF)
+  }
   participations: [{
     event: Event
-    member: String,
-    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    member: Member,
+    status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     posts: [Communication],
     billing: Billing,
-    package: {
-      advertising: {
-        items: [{
-              item: AdvertisingItem,
-              size: String,
-              quantity: Number
-        }],
-        package: ['min', 'med', 'max', 'exclusive', 'partnership']
-      },
-      price: Number, // €
-      curricula: Boolean,
-      days: Number,
-      confirmation: Date,
-      notes: String
-    }
+    package: Package,
+    confirmed: Date,
+    notes: String
   }],
 }
 ```

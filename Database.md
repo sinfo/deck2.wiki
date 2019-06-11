@@ -7,7 +7,8 @@
   end: Date,
   themes: [String]
   id: Number, // ex: SINFO 26 has id 26
-  teams: [Team]
+  teams: [Team],
+  packages: [Package] // templates
 }
 ```
 
@@ -39,7 +40,6 @@
 
 ```javascript
 {
-  name: String,
   phones: [{
     phone: String,
     valid: Boolean
@@ -59,31 +59,27 @@
 }
 ```
 
-## AdvertisingItem
+## Item
 
 ```javascript
 {
   name: String,
+  type: String,
   description: String,
   img: String,
-  price: Number // €
+  price: Number // €,
+  vat: Number // %
 }
 ```
 
-## PackageTemplate
+## Package
 
 ```javascript
 {
   name: String,
-  advertising: {
-    items: [{
-      item: AdvertisingItem,
-      size: String
-    }],
-    package: ['min', 'med', 'max', 'exclusive', 'partnership']
-  },
+  items: [{ item: Item, quantity: Number }],
   price: Number,
-  curricula: Boolean,
+  vat: Number,
   days: Number
 }
 ```
@@ -137,6 +133,15 @@ This is a mongo discriminator from Post, and contains the following extra keys:
 }
 ```
 
+## CompanyRep
+
+```javascript
+{
+  name: String,
+  contact: Contact
+}
+```
+
 ## Company
 
 ```javascript
@@ -145,7 +150,7 @@ This is a mongo discriminator from Post, and contains the following extra keys:
   description: String,
   img: String,
   site: String,
-  contacts: [Contact],
+  employers: [CompanyRep],
   participations: [{
     event: Event
     member: String,
@@ -156,7 +161,8 @@ This is a mongo discriminator from Post, and contains the following extra keys:
       advertising: {
         items: [{
               item: AdvertisingItem,
-              size: String
+              size: String,
+              quantity: Number
         }],
         package: ['min', 'med', 'max', 'exclusive', 'partnership']
       },
@@ -187,7 +193,7 @@ This is a mongo discriminator from Post, and contains the following extra keys:
 ```javascript
 {
   name: String,
-  contacts: [Contact],
+  contact: Contact,
   title: String,
   description: String,
   information: String,

@@ -103,32 +103,6 @@
 }
 ```
 
-## Post
-
-```javascript
-{
-  event: Event,
-  member: String,
-  text: String,
-  posts: [Post],
-  posted: Date,
-  updated: Date
-}
-```
-
-## Communication
-
-This is a mongo discriminator from Post, and contains the following extra keys:
-
-```javascript
-{
-  kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
-  status: ['APPROVED', 'REVIEWED', 'PENDING'],
-  contact: Contact,
-  meeting: Meeting
-}
-```
-
 ## CompanyRep
 
 ```javascript
@@ -165,18 +139,6 @@ This is a mongo discriminator from Post, and contains the following extra keys:
 }
 ```
 
-## Meeting
-
-```javascript
-{
-  begin: Date,
-  end: Date,
-  place: String,
-  kind: ['TEAM', 'SINFO', 'COMPANY'],
-  participants: [Contact]
-}
-```
-
 ## Speaker
 
 ```javascript
@@ -204,6 +166,45 @@ This is a mongo discriminator from Post, and contains the following extra keys:
     },
     feedback: String
   }]
+}
+```
+
+## Post
+
+```javascript
+{
+  event: Event,
+  member: String,
+  text: String,
+  posts: [Post],
+  posted: Date,
+  updated: Date
+}
+```
+
+## Communication
+
+This is a mongo discriminator from Post, and contains the following extra keys:
+
+```javascript
+{
+  kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
+  status: ['APPROVED', 'REVIEWED', 'PENDING'],
+  contact: Contact,
+  meeting: Meeting
+}
+```
+
+
+## Meeting
+
+```javascript
+{
+  begin: Date,
+  end: Date,
+  place: String,
+  kind: ['TEAM', 'SINFO', 'COMPANY'],
+  participants: [Contact]
 }
 ```
 

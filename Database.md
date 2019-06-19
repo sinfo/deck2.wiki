@@ -155,16 +155,16 @@
   title: String,
   bio: String,
   notes: String,
-  img: String,
+  img: {
+    internal: String,
+    speaker: String,
+    company: String
+  },
   participations: [{
     event: Event,
     member: String,
     status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communications: [Thread],
-    imgs: {
-      speaker: String,
-      company: String
-    },
     subscribers: [Member],
     feedback: String
   }]

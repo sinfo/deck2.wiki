@@ -146,8 +146,8 @@
   name: String,
   contact: Contact,
   title: String,
-  description: String,
-  information: String,
+  bio: String,
+  notes: String,
   img: String,
   participations: [{
     event: Event,
@@ -155,14 +155,8 @@
     status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communication: Thread,
     imgs: {
-      speaker: [{
-          img: String,
-          public: Boolean
-      }],
-      company: [{
-          img: String,
-          public: Boolean
-      }],
+      speaker: String,
+      company: String
     },
     feedback: String
   }]
@@ -173,10 +167,8 @@
 
 ```javascript
 {
-  event: Event,
-  member: String,
+  member: Member,
   text: String,
-  posts: [Post],
   posted: Date,
   updated: Date
 }
@@ -186,10 +178,10 @@
 
 ```javascript
 {
-  posts: [Post],
+  entry: Post
+  comments: [Post],
   kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
   status: ['APPROVED', 'REVIEWED', 'PENDING'],
-  contact: Contact,
   meeting: Meeting
 }
 ```

@@ -184,10 +184,9 @@
 
 ## Communication
 
-This is a mongo discriminator from Post, and contains the following extra keys:
-
 ```javascript
 {
+  post: Post,
   kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
   status: ['APPROVED', 'REVIEWED', 'PENDING'],
   contact: Contact,

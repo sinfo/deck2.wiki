@@ -9,7 +9,8 @@
   id: Number, // ex: SINFO 26 has id 26
   teams: [Team],
   packages: [{ template: Package, available: Boolean }], // templates
-  items: [{ item: Item, available: Number }]
+  items: [{ item: Item, available: Number }],
+  meetings: [Meeting]
 }
 ```
 
@@ -21,7 +22,8 @@
   members: [{
     member: Member, 
     role: ['MEMBER', 'TEAM_LEADER', 'COORDINATOR', 'ADMIN'],
-  }]
+  }],
+  meetings: [Meeting]
 }
 
 ```
@@ -193,8 +195,8 @@
   begin: Date,
   end: Date,
   place: String,
-  kind: ['TEAM', 'SINFO', 'COMPANY'],
-  participants: [Contact]
+  minutes: String,
+  participants: { members: [Member], companyReps: [CompanyRep] }
 }
 ```
 

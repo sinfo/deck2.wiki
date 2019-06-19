@@ -35,7 +35,8 @@
   name: String,
   img: String,
   istid: String
-  contact: Contact
+  contact: Contact,
+  notifications: [Notification]
 }
 ```
 
@@ -208,10 +209,10 @@
 ```javascript
 {
   post: Post,
+  speaker: Speaker,
+  company: Company,
+  meeting: Meeting,
   description: String,
-  targets: [{
-    member: Member,
-    seen: Boolean
-  }]
+  seen: Boolean
 }
 ```

@@ -136,7 +136,8 @@
     billing: Billing,
     package: Package,
     confirmed: Date,
-    notes: String
+    notes: String,
+    subscribers: [Member]
   }],
 }
 ```
@@ -160,6 +161,7 @@
       speaker: String,
       company: String
     },
+    subscribers: [Member],
     feedback: String
   }]
 }
@@ -184,7 +186,8 @@
   meeting: Meeting,
   comments: [Post],
   kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
-  status: ['APPROVED', 'REVIEWED', 'PENDING']
+  status: ['APPROVED', 'REVIEWED', 'PENDING'],
+  subscribers: [Member]
 }
 ```
 
@@ -205,23 +208,10 @@
 ```javascript
 {
   post: Post,
-  member: Member,
   description: String,
   targets: [{
     member: Member,
     seen: Boolean
   }]
-  posted: Date
-}
-```
-
-## Subscription
-
-```javascript
-{
-  event: Event,
-  member: Member,
-  thread: Thread,
-  subposts: Boolean
 }
 ```

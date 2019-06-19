@@ -146,6 +146,18 @@
 }
 ```
 
+## FlightInfo (proposal -> nag @bsdinis)
+```javascript
+  inbound: Date,
+  outbound: Date,
+  from: String,
+  link: String,
+  bought: Boolean,
+  cost: Number, // € -> can serve as budget
+  notes: String
+} 
+```
+
 ## Speaker
 
 ```javascript
@@ -166,8 +178,17 @@
     status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communications: [Thread],
     subscribers: [Member],
-    feedback: String
-  }]
+    feedback: String,
+    flights: FlightInfo, 
+    guests: [{  // @bsdinis proposal
+      name: String,
+      flights: FlightInfo
+    }],
+    room: { // @bsdinis proposal
+      type: String,
+      cost: Number, // €
+      notes: String 
+    }
 }
 ```
 

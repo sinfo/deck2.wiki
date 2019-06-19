@@ -179,7 +179,7 @@
     communications: [Thread],
     subscribers: [Member],
     feedback: String,
-    flights: FlightInfo, 
+    flights: FlightInfo, // @bsdinis proposal
     guests: [{  // @bsdinis proposal
       name: String,
       flights: FlightInfo

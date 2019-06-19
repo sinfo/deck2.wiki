@@ -121,7 +121,10 @@
 {
   name: String,
   description: String,
-  img: String,
+  imgs: {
+    internal: String,
+    vectorial: [String]
+  },
   site: String,
   employers: [CompanyRep],
   billingInfo: {

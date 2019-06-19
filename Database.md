@@ -130,7 +130,7 @@
     event: Event
     member: Member,
     status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
-    communication: Thread,
+    communications: [Thread],
     billing: Billing,
     package: Package,
     confirmed: Date,
@@ -153,7 +153,7 @@
     event: Event,
     member: String,
     status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
-    communication: Thread,
+    communications: [Thread],
     imgs: {
       speaker: String,
       company: String
@@ -179,10 +179,10 @@
 ```javascript
 {
   entry: Post
+  meeting: Meeting,
   comments: [Post],
   kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
-  status: ['APPROVED', 'REVIEWED', 'PENDING'],
-  meeting: Meeting
+  status: ['APPROVED', 'REVIEWED', 'PENDING']
 }
 ```
 

@@ -10,7 +10,8 @@
   teams: [Team],
   packages: [{ template: Package, available: Boolean }], // templates
   items: [{ item: Item, available: Number }],
-  meetings: [Meeting]
+  meetings: [Meeting],
+  sessions: [Session], // @bsdinis
 }
 ```
 
@@ -238,5 +239,24 @@
   meeting: Meeting,
   description: String,
   seen: Boolean
+}
+```
+
+## Session // @bsdinis proposal
+
+```javascript
+{
+  begin: Date,
+  end: Date,
+  title: String,
+  description: String,
+  space: String, // @basinis should we create a structure of the spaces ?
+  kind: ['TALK', 'PRESENTATION', 'WORKSHOP'],
+  company: Company,
+  dinamizers: [{
+    name: String,
+    position: String,
+  }],
+  speaker: Speaker,
 }
 ```

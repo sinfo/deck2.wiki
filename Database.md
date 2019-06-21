@@ -13,6 +13,7 @@
   meetings: [Meeting],
   sessions: [Session], // @bsdinis
   announcedSpeakers: [Speaker], // #issue 6
+  announcedCompanies: [Company], // #issue 6
 }
 ```
 

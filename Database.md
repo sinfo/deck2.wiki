@@ -12,6 +12,7 @@
   items: [{ item: Item, available: Number }],
   meetings: [Meeting],
   sessions: [Session], // @bsdinis
+  announcedSpeakers: [Speaker], // #issue 6
 }
 ```
 

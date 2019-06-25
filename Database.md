@@ -141,12 +141,12 @@
     member: Member,
     status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communications: [Thread],
+    subscribers: [Member],
     billing: Billing,
     package: Package,
     confirmed: Date,
     partner: Boolean,
     notes: String,
-    subscribers: [Member]
   }],
 }
 ```
@@ -182,7 +182,7 @@
   participations: [{
     event: Event,
     member: String,
-    status: ['SUGGESTED', 'SELECTED', 'APPROVED', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communications: [Thread],
     subscribers: [Member],
     feedback: String,

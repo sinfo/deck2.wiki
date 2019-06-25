@@ -155,6 +155,7 @@
   inbound: Date,
   outbound: Date,
   from: String,
+  to: String,
   link: String,
   bought: Boolean,
   cost: Number, // € -> can serve as budget

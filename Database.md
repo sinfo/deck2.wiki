@@ -247,6 +247,8 @@
 
 ## Session // @bsdinis proposal
 
+talk and stream URLs
+
 ```javascript
 {
   begin: Date,

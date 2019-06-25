@@ -263,5 +263,6 @@ talk URL
     position: String,
   }],
   speaker: Speaker,
+  videoURL: String
 }
 ```

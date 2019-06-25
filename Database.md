@@ -150,8 +150,9 @@
 }
 ```
 
-## FlightInfo (proposal -> nag @bsdinis)
+## FlightInfo 
 ```javascript
+{
   inbound: Date,
   outbound: Date,
   from: String,

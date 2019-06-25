@@ -247,9 +247,7 @@
 }
 ```
 
-## Session // @bsdinis proposal
-
-talk URL
+## Session
 
 ```javascript
 {

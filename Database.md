@@ -195,7 +195,8 @@
       type: String,
       cost: Number, // €
       notes: String 
-    }
+    },
+  ]},
 }
 ```
 

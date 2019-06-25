@@ -11,6 +11,8 @@
 
 **Method:** GET
 
+**Auth:** AUTH_LEVEL
+
 **Payload:**
 
 ```javascript
@@ -53,6 +55,8 @@ _This_ should happen when _this_ and _this_ happens.
 **Path:** /route_example/{value}
 
 **Method:** GET
+
+**Auth:**
 
 **Payload:**
 

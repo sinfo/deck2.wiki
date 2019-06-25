@@ -11,9 +11,9 @@
   packages: [{ template: Package, available: Boolean }], // templates
   items: [{ item: Item, available: Number }],
   meetings: [Meeting],
-  sessions: [Session], // @bsdinis
-  announcedSpeakers: [Speaker], // #issue 6
-  announcedCompanies: [Company], // #issue 6
+  sessions: [Session], 
+  announcedSpeakers: [Speaker], 
+  announcedCompanies: [Company], 
 }
 ```
 
@@ -185,12 +185,12 @@
     communications: [Thread],
     subscribers: [Member],
     feedback: String,
-    flights: FlightInfo, // @bsdinis proposal
-    guests: [{  // @bsdinis proposal
+    flights: FlightInfo
+    guests: [{  
       name: String,
       flights: FlightInfo
     }],
-    room: { // @bsdinis proposal
+    room: { 
       type: String,
       cost: Number, // €
       notes: String 
@@ -255,7 +255,7 @@
   end: Date,
   title: String,
   description: String,
-  space: String, // @basinis should we create a structure of the spaces ?
+  space: String,
   kind: ['TALK', 'PRESENTATION', 'WORKSHOP'],
   company: Company,
   dinamizers: [{

@@ -81,13 +81,14 @@
 
 ## Package
 
+// participation days will be items, for example
+
 ```javascript
 {
   name: String,
   items: [{ item: Item, quantity: Number }],
   price: Number,
-  vat: Number,
-  days: Number
+  vat: Number
 }
 ```
 

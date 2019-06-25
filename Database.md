@@ -144,6 +144,7 @@
     billing: Billing,
     package: Package,
     confirmed: Date,
+    partner: Boolean,
     notes: String,
     subscribers: [Member]
   }],

@@ -226,7 +226,7 @@
   begin: Date,
   end: Date,
   place: String,
-  minutes: String,
+  minute: String, // aka ata
   participants: { members: [Member], companyReps: [CompanyRep] }
 }
 ```

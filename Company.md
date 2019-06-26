@@ -14,6 +14,106 @@
 
 ## Detailed description
 
+**Path:** /companies
+
+**Method:** GET
+
+**Auth:** none or member
+
+**Query:**
+
+- `event={Event/all}` with participation on this event (or on all events)
+- `partner={true/false}` are (not) partners
+- `member={Member}` contacted by this user 
+
+**Parameters:**
+
+- `value` must be an integer.
+
+**Response:**
+
+```javascript
+[{
+  name: String,
+  description: String,
+  imgs: {
+    internal: String,
+    vectorial: [String]
+  },
+  site: String,
+  employers: [CompanyRep],
+  billingInfo: {
+    name: String,
+    address: String,
+    tin: String, // tax identification number (NIF)
+  }
+  participations: [{
+    event: Event
+    member: Member,
+    status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
+    communications: [Thread],
+    subscribers: [Member],
+    billing: Billing,
+    package: Package,
+    confirmed: Date,
+    partner: Boolean,
+    notes: String,
+  }],
+}]
+```
+
+**Notes:**
+
+When the request is not authenticated, the response should carry only
+companies that are ANNOUNCED. Otherwise, should return all companies
+with a participation in the _current_ event (by default).
+
+**Status codes:**
+
+| Code | Rule    |
+|------|---------|
+| 400 | Wrong type on query (only `partners`) |
+| 200 | Otherwise |
+
+**Tests:**
+
+1. No authentication, no query, no companies
+
+Should return an empty array if no companies have been announced on the current event.
+
+2. No authentication, no query
+
+Should return all companies that have been announced on the current event.
+
+3. No authentication, event on query
+
+Should return all companies that have been announced on the specified event.
+
+4. No authentication, partner `true` on query
+
+Should return an array with all the companies that
+are announced in the current event, and are registered as partners.
+
+5. No authentication, partner `false` on query
+
+Same as 2.
+
+6. No authentication, member on query
+
+Should return all companies contacted by the specified member on the current event.
+
+7. No authentication, bad query
+
+Bad event: Should return an empty array, as the event specified in the query does
+not match any of the registered ones.
+
+Bad partners: 400 status code if the partners field is not boolean.
+
+Bad member: Should return an empty array, as the member specified in the query does
+not match any of the registered ones. 
+
+---
+
 **Path:** /companies/{id}/participation/status/step/{type}
 
 **Method:** GET

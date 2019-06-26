@@ -18,27 +18,22 @@
 
 **Method:** GET
 
-**Auth:** AUTH_LEVEL
-
-**Payload:**
-
-```javascript
-{
-  some: "object",
-  if: "applicable"
-}
-```
+**Auth:** member
 
 - All keys are mandatory
 - `some` key has a string value with length > 0
 
 **Parameters:**
 
+- type: 0 < integer < 4
+
 **Response:**
 
 ```javascript
 {
-  response: "object"
+  company: Company,
+  event: Event,
+  state: String
 }
 ```
 

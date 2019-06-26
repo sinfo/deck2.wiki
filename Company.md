@@ -77,7 +77,7 @@ with a participation in the _current_ event (by default).
 
 **Tests:**
 
-1. No authentication, no query, no companies
+1. No authentication, no query, no companies announced
 
 Should return an empty array if no companies have been announced on the current event.
 
@@ -100,7 +100,8 @@ Same as 2.
 
 6. No authentication, member on query
 
-Should return all companies contacted by the specified member on the current event.
+Should return all companies contacted by the specified member on the current event
+(that have been announced).
 
 7. No authentication, bad query
 
@@ -110,7 +111,28 @@ not match any of the registered ones.
 Bad partners: 400 status code if the partners field is not boolean.
 
 Bad member: Should return an empty array, as the member specified in the query does
-not match any of the registered ones. 
+not match any of the registered ones.
+
+8. Member authentication, no query
+
+Should return all companies with a participation on the current event.
+
+9. Member authentication, event on query
+
+Should return all companies with a participation on the specified event.
+
+10. Member authentication, partner `true` on query
+
+Should return an array with all the companies with a participation on the current event,
+and are registered as partners.
+
+11. Member authentication, partner `false` on query
+
+Same as 8.
+
+12. Member authentication, member on query
+
+Should return all companies contacted by the specified member on the current event.
 
 ---
 

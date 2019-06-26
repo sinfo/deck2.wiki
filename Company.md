@@ -14,7 +14,7 @@
 
 ## Detailed description
 
-**Path:** /route_example
+**Path:** /companies/{id}/participation/status/step/{type}
 
 **Method:** GET
 
@@ -41,6 +41,14 @@
   response: "object"
 }
 ```
+
+**Notes**
+
+The status of a participation follows a state machine, represented in the diagram bellow.
+
+[[/images/status.svg|state machine]]
+
+The type of step is represented in the diagram by a number.
 
 **Status codes:**
 

@@ -255,11 +255,6 @@ Should return a 404 status code.
 
 Should return the matching company.
 
-| /companies/{id}/participation| PUT    | Modify company's participation |
-| /companies/{id}/participation/status/step/{type}| PUT    | Advance status' state machine |
-| /companies/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |
-
-
 ---
 
 **Path:** /public/companies

@@ -47,6 +47,8 @@
 The response should carry only companies that have at least one ANNOUNCED participation,
 and have the participations' field filtered by ANNOUNCED status.
 
+By default, it should return companies only from the _current_ event.
+
 **Status codes:**
 
 | Code | Rule    |
@@ -71,7 +73,8 @@ and have the participations' field filtered (only ANNOUNCED participations).
 
 4. Event on query
 
-Should return all companies that have been announced on the specified event.
+Should return all companies that have been announced on the specified event, or all
+companies (if `event=all`).
 
 5. Partner `true` on query
 
@@ -91,21 +94,21 @@ Bad partners: 400 status code if the partners field is not boolean.
 
 ---
 
+**Path:** /public/companies/{id}
+
+---
+
 **Path:** /companies
 
 **Method:** GET
 
-**Auth:** none or member
+**Auth:** member
 
 **Query:**
 
 - `event={Event/all}` with participation on this event (or on all events)
 - `partner={true/false}` are (not) partners
 - `member={Member}` contacted by this user 
-
-**Parameters:**
-
-- `value` must be an integer.
 
 **Response:**
 
@@ -141,9 +144,7 @@ Bad partners: 400 status code if the partners field is not boolean.
 
 **Notes:**
 
-When the request is not authenticated, the response should carry only
-companies that are ANNOUNCED. Otherwise, should return all companies
-with a participation in the _current_ event (by default).
+Should return all companies with a participation in the _current_ event (by default).
 
 **Status codes:**
 
@@ -154,33 +155,28 @@ with a participation in the _current_ event (by default).
 
 **Tests:**
 
-1. No authentication, no query, no companies announced
+1. No query
 
-Should return an empty array if no companies have been announced on the current event.
+Should return all companies with a participation on the current event.
 
-2. No authentication, no query
+2. Event on query
 
-Should return all companies that have been announced on the current event.
+Should return all companies with a participation on the specified event.
 
-3. No authentication, event on query
+3. Partner `true` on query
 
-Should return all companies that have been announced on the specified event.
+Should return an array with all the companies with a participation on the current event,
+and are registered as partners.
 
-4. No authentication, partner `true` on query
+4. Partner `false` on query
 
-Should return an array with all the companies that
-are announced in the current event, and are registered as partners.
+Same as 8.
 
-5. No authentication, partner `false` on query
+5. Member on query
 
-Same as 2.
+Should return all companies contacted by the specified member on the current event.
 
-6. No authentication, member on query
-
-Should return all companies contacted by the specified member on the current event
-(that have been announced).
-
-7. No authentication, bad query
+6. Bad query
 
 Bad event: Should return an empty array, as the event specified in the query does
 not match any of the registered ones.
@@ -190,34 +186,13 @@ Bad partners: 400 status code if the partners field is not boolean.
 Bad member: Should return an empty array, as the member specified in the query does
 not match any of the registered ones.
 
-8. Member authentication, no query
-
-Should return all companies with a participation on the current event.
-
-9. Member authentication, event on query
-
-Should return all companies with a participation on the specified event.
-
-10. Member authentication, partner `true` on query
-
-Should return an array with all the companies with a participation on the current event,
-and are registered as partners.
-
-11. Member authentication, partner `false` on query
-
-Same as 8.
-
-12. Member authentication, member on query
-
-Should return all companies contacted by the specified member on the current event.
-
 ---
 
 **Path:** /companies/{id}
 
 **Method:** GET
 
-**Auth:** none or member
+**Auth:** member
 
 **Parameters:**
 
@@ -259,10 +234,6 @@ Should return all companies contacted by the specified member on the current eve
 
 `id` corresponds to an `_id` index of mongodb.
 
-When the request is not authenticated, the company should just be returned if
-it has been ANNOUNCED on at least one event. In that case, the `participations` field
-should be filtered to only show ANNOUNCED participations.
-
 **Status codes:**
 
 | Code | Rule    |
@@ -272,52 +243,52 @@ should be filtered to only show ANNOUNCED participations.
 
 **Tests:**
 
-1. No authentication, no companies
+1. No companies
 
 Should return a 404 status code.
 
-2. No authentication, companies without ANNOUNCED participations
+2. No company matching the `id`
 
 Should return a 404 status code.
 
-3. 
+3. Company matching the `id`
+
+Should return the matching company.
+
+| /companies/{id}/participation| PUT    | Modify company's participation |
+| /companies/{id}/participation/status/step/{type}| PUT    | Advance status' state machine |
+| /companies/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |
+
 
 ---
 
-**Path:** /route_example/{value}
+**Path:** /public/companies
 
-**Method:** GET
+**Method:** POST
 
-**Auth:**
+---
 
-**Payload:**
+**Path:** /companies/{id}
 
-**Parameters:**
+**Method:** PUT
 
-- `value` must be an integer.
+---
 
-**Response:**
+**Path:** /companies/{id}
 
-```javascript
-{
-  response: "object"
-}
-```
+**Method:** DELETE
 
-**Status codes:**
+---
 
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
+**Path:** /companies/{id}/participation
 
-**Tests:**
+**Method:** POST
 
-- 1st test title
+---
 
-_This_ should happen when _this_ and _this_ happens.
+**Path:** /companies/{id}/participation
 
-- 2nd test title
+**Method:** PUT
 
 ---
 
@@ -369,38 +340,6 @@ _This_ should happen when _this_ and _this_ happens.
 
 ---
 
-**Path:** /route_example/{value}
+**Path:** /companies/{id}/participation/status/{status}
 
-**Method:** GET
-
-**Auth:**
-
-**Payload:**
-
-**Parameters:**
-
-- `value` must be an integer.
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
-
+**Method:** PUT

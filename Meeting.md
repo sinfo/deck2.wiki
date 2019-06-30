@@ -16,9 +16,9 @@
 
 **Query:**
 
-- `event={Event}` with participation on this event. If empty gives all events;
-- `team={Team}` from a specific team. If empty gives general meetings.
-- `participants={Member}` where the member was present. If empty gives all;
+- `event={Event}` meetings of this event. If empty gives all events;
+- `team={Team}` meetings from a specific team. If empty gives general meetings.
+- `participants={Member}` meetings where the member was present. If empty gives all;
 
 **Response:**
 

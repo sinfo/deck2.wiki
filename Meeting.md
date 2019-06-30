@@ -1,89 +1,71 @@
 ## Endpoints
 
-| Endpoint       | Method | Description    |
-|----------------|--------|----------------|
-| /route_example | GET    | Gets something |
-| /route_example/{value} | GET    | Gets something |
-
+| Endpoint       | Method | Description     |
+|----------------|--------|-----------------|
+| /meetings      | GET    | Gets meetings   |
+| /meeting       | POST   | Creates meeting |
+| /meeting       | PUT    | Changes meeting |
+| /meeting       | DELETE | Deletes meeting |
 ## Detailed description
 
-**Path:** /route_example
+**Path:** /meetings
 
 **Method:** GET
 
-**Auth:** AUTH_LEVEL
+**Auth:** member
 
-**Payload:**
+**Query:**
 
-```javascript
-{
-  some: "object",
-  if: "applicable"
-}
+- `event={Event}` with participation on this event. If empty gives all events;
+- `team={Team}` from a specific team. If empty gives general meetings.
+- `participants={Member}` where the member was present. If empty gives all;
+
 ```
-
-- All keys are mandatory
-- `some` key has a string value with length > 0
-
-**Parameters:**
 
 **Response:**
 
 ```javascript
-{
-  response: "object"
-}
+[{
+  begin: Date,
+  end: Date,
+  place: String,
+  minute: String, // aka ata
+  participants: { members: [Member], companyReps: [CompanyRep] }
+}]
 ```
 
 **Status codes:**
 
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
+| Code | Rule                                 |
+|------|--------------------------------------|
+| 401  | Unauthorized access                  |
+| 400  | Event, Team or Member does not exist |
+| 200  | Otherwise                            |
 
 **Tests:**
 
-- 1st test title
+1. Unauthorized access
 
-_This_ should happen when _this_ and _this_ happens.
+Should return 401
 
-- 2nd test title
+2. No query
 
+Should return all meetings;
+
+3. Query with event specified
+4. Query with team specified
+5. Query with member specified
+
+Should return all meetings of the specified parameter
+
+6. Query with event, team and member specified
+
+Should return all meetings of the specified event and team and member
+
+7. Query with invalid Event
+8. Query with invalid Team
+9. Query with invalid Member
+
+Should return 400
 ---
-
-**Path:** /route_example/{value}
-
-**Method:** GET
-
-**Auth:**
-
-**Payload:**
-
-**Parameters:**
-
-- `value` must be an integer.
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
 

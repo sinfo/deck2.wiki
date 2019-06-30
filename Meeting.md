@@ -51,7 +51,7 @@
 3. Query with event specified
 4. Query with team specified
 5. Query with member specified
-    *Should return all meetings of the specified parameter
+    * Should return all meetings of the specified parameter
 
 6. Query with event, team and member specified
     * Should return all meetings of the specified event and team and member

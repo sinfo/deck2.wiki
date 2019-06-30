@@ -20,8 +20,6 @@
 - `team={Team}` from a specific team. If empty gives general meetings.
 - `participants={Member}` where the member was present. If empty gives all;
 
-```
-
 **Response:**
 
 ```javascript
@@ -45,27 +43,22 @@
 **Tests:**
 
 1. Unauthorized access
-
-Should return 401
+    * Should return 401
 
 2. No query
-
-Should return all meetings;
+    * Should return all meetings;
 
 3. Query with event specified
 4. Query with team specified
 5. Query with member specified
-
-Should return all meetings of the specified parameter
+    *Should return all meetings of the specified parameter
 
 6. Query with event, team and member specified
-
-Should return all meetings of the specified event and team and member
+    * Should return all meetings of the specified event and team and member
 
 7. Query with invalid Event
 8. Query with invalid Team
 9. Query with invalid Member
-
-Should return 400
+    * Should return 400
 ---
 

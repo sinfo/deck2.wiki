@@ -11,6 +11,6 @@
 | /companies/{id}| DELETE    | Delete company |
 | /companies/{id}/participation| POST    | Add participation to company |
 | /companies/{id}/participation| PUT    | Modify company's participation |
-| /companies/{id}/participation/status/step/{type}| PUT    | Advance status' state machine |
+| /companies/{id}/participation/status/{type}| POST    | Advance status' state machine |
 | /companies/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |
 

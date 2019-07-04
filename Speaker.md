@@ -2,88 +2,14 @@
 
 | Endpoint       | Method | Description    |
 |----------------|--------|----------------|
-| /route_example | GET    | Gets something |
-| /route_example/{value} | GET    | Gets something |
-
-## Detailed description
-
-**Path:** /route_example
-
-**Method:** GET
-
-**Auth:** AUTH_LEVEL
-
-**Payload:**
-
-```javascript
-{
-  some: "object",
-  if: "applicable"
-}
-```
-
-- All keys are mandatory
-- `some` key has a string value with length > 0
-
-**Parameters:**
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
-
----
-
-**Path:** /route_example/{value}
-
-**Method:** GET
-
-**Auth:**
-
-**Payload:**
-
-**Parameters:**
-
-- `value` must be an integer.
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
-
+| /public/speakers | GET    | Get all speakers (no auth) |
+| /public/speakers/{id} | GET    | Get speaker by id (no auth) |
+| /speakers | GET    | Get all speakers |
+| /speakers/{id} | GET    | Get speaker by id |
+| /speakers| POST    | Create speaker |
+| /speakers/{id}| PUT    | Modify speaker (not its participations) |
+| /speakers/{id}| DELETE    | Delete speaker |
+| /speakers/{id}/participation| POST    | Add participation to speaker |
+| /speakers/{id}/participation| PUT    | Modify speaker's participation |
+| /speakers/{id}/participation/status/{type}| POST    | Advance status' state machine |
+| /speakers/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |

@@ -181,7 +181,7 @@
   },
   participations: [{
     event: Event,
-    member: String,
+    member: Member,
     status: ['SUGGESTED', 'SELECTED', 'ON_HOLD', 'CONTACTED', 'IN_CONVERSATIONS', 'ACCEPTED', 'REJECTED', 'GIVEN_UP', 'ANNOUNCED'],
     communications: [Thread],
     subscribers: [Member],

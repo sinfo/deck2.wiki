@@ -11,9 +11,7 @@
   packages: [{ template: Package, available: Boolean }], // templates
   items: [{ item: Item, available: Number }],
   meetings: [Meeting],
-  sessions: [Session], 
-  announcedSpeakers: [Speaker], 
-  announcedCompanies: [Company], 
+  sessions: [Session]
 }
 ```
 

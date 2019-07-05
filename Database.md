@@ -127,7 +127,7 @@
   description: String,
   imgs: {
     internal: String,
-    vectorial: [String]
+    public: String
   },
   site: String,
   employers: [CompanyRep],

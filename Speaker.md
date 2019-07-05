@@ -7,7 +7,7 @@
 | /speakers | GET    | Get all speakers |
 | /speakers/{id} | GET    | Get speaker by id |
 | /speakers| POST    | Create speaker |
-| /speakers/{id}| PUT    | Modify speaker (not its participations) |
+| /speakers| PUT    | Modify speaker (not its participations) |
 | /speakers/{id}| DELETE    | Delete speaker |
 | /speakers/{id}/participation| POST    | Add participation to speaker |
 | /speakers/{id}/participation| PUT    | Modify speaker's participation |

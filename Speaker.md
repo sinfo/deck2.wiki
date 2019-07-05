@@ -10,6 +10,5 @@
 | /speakers| PUT    | Modify speaker (not its participations) |
 | /speakers/{id}| DELETE    | Delete speaker |
 | /speakers/{id}/participation| POST    | Add participation to speaker |
-| /speakers/{id}/participation| PUT    | Modify speaker's participation |
 | /speakers/{id}/participation/status/{type}| POST    | Advance status' state machine |
 | /speakers/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |

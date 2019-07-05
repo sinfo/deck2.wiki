@@ -8,6 +8,8 @@
 | /companies/{id} | GET    | Get company by id |
 | /companies| POST    | Create company |
 | /companies/{id}| PUT    | Modify company (not its participations) |
+| /companies/{id}/image/internal| POST    | Modify company's private image |
+| /companies/{id}/image/public| POST    | Modify company's public image |
 | /companies/{id}| DELETE    | Delete company |
 | /companies/{id}/participation | POST    | Add participation to company |
 | /companies/{id}/participation | PUT    | Modify participation of company |

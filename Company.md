@@ -9,7 +9,8 @@
 | /companies| POST    | Create company |
 | /companies/{id}| PUT    | Modify company (not its participations) |
 | /companies/{id}| DELETE    | Delete company |
-| /companies/{id}/participation| POST    | Add participation to company |
+| /companies/{id}/participation | POST    | Add participation to company |
+| /companies/{id}/participation | PUT    | Modify participation of company |
 | /companies/{id}/participation/status/{type}| POST    | Advance status' state machine |
 | /companies/{id}/participation/status/{status}| PUT    | Modify status' state machine's state |
 

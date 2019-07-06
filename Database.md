@@ -95,7 +95,7 @@
 ```javascript
 {
   status: {
-    pro_forma: Boolean,
+    proForma: Boolean,
     invoice: Boolean,
     receipt: Boolean,
     payed: Boolean

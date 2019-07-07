@@ -216,7 +216,7 @@
   entry: Post
   meeting: Meeting,
   comments: [Post],
-  kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING'],
+  kind: ['TEMPLATE', 'TO', 'FROM', 'MEETING', 'PHONE_CALL'],
   status: ['APPROVED', 'REVIEWED', 'PENDING'],
   subscribers: [Member]
 }

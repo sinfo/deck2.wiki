@@ -187,7 +187,7 @@
     flights: FlightInfo
     guests: [{  
       name: String,
-      flights: FlightInfo
+      flight: FlightInfo
     }],
     room: { 
       type: String,

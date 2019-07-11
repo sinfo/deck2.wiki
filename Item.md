@@ -2,8 +2,12 @@
 
 | Endpoint       | Method | Description    |
 |----------------|--------|----------------|
-| /route_example | GET    | Gets something |
-| /route_example/{value} | GET    | Gets something |
+| /items | GET    | Gets all items |
+| /items | POST    | Creates item |
+| /items/{id} | PUT | Changes item |
+| /items/{id} | GET | Gets item |
+| /items/{id} | DELETE | Deletes item |
+| /items/{id}/image | POST | Changes items' image |
 
 ## Detailed description
 

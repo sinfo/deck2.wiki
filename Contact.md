@@ -2,88 +2,14 @@
 
 | Endpoint       | Method | Description    |
 |----------------|--------|----------------|
-| /route_example | GET    | Gets something |
-| /route_example/{value} | GET    | Gets something |
-
-## Detailed description
-
-**Path:** /route_example
-
-**Method:** GET
-
-**Auth:** AUTH_LEVEL
-
-**Payload:**
-
-```javascript
-{
-  some: "object",
-  if: "applicable"
-}
-```
-
-- All keys are mandatory
-- `some` key has a string value with length > 0
-
-**Parameters:**
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
-
----
-
-**Path:** /route_example/{value}
-
-**Method:** GET
-
-**Auth:**
-
-**Payload:**
-
-**Parameters:**
-
-- `value` must be an integer.
-
-**Response:**
-
-```javascript
-{
-  response: "object"
-}
-```
-
-**Status codes:**
-
-| Code | Rule    |
-|------|---------|
-| 404 | Specific object not found |
-| 200 | Otherwise |
-
-**Tests:**
-
-- 1st test title
-
-_This_ should happen when _this_ and _this_ happens.
-
-- 2nd test title
-
+| /contacts | GET    | Gets all Contacts |
+| /contacts | POST    | Create Contact |
+| /contacts/{id} | GET    | Get Contact by id |
+| /contacts/{id} | PUT    | Modify Contact |
+| /contacts/{id} | DELETE    | Delete Contact |
+| /contacts/{id}/phones | POST    | Add phone to a specific Contact |
+| /contacts/{id}/phones | PUT    | Modify specific phone from a specific Contact |
+| /contacts/{id}/phones | DELETE    | Delete specific phone from a specific Contact |
+| /contacts/{id}/mails | POST    | Add mail to a specific Contact |
+| /contacts/{id}/mails | PUT    | Modify specific mail from a specific Contact |
+| /contacts/{id}/mails | DELETE    | Delete specific mail from a specific Contact |

@@ -3,8 +3,7 @@
 | Endpoint       | Method | Description    |
 |----------------|--------|----------------|
 | /items | GET    | Gets all items |
-| /items | POST    | Creates item |
-| /items/{id} | PUT | Changes item |
+| /packages/{id}/items | POST    | Creates item |
+| /packages/{id}/items/{name} | PUT | Changes item |
 | /items/{id} | GET | Gets item |
-| /items/{id} | DELETE | Deletes item |
-| /items/{id}/image | POST | Changes item's image |
+| DELETE /packages/{id}/items/{name} | DELETE | Deletes item |

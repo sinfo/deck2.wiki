@@ -1,17 +1,15 @@
 # Database Structure
-
-# [Database](Database)	 
+## [Database](Database)	 
 
 # Endpoints Tables
-
-# [Endpoints](Endpoints)
+## [Endpoints](Endpoints)
 
 # Endpoints Usage
 
- [Webapp](Webapp)
+## [Webapp](Webapp)
 
- [Cannon](Cannon)
+## [Cannon](Cannon)
 
- [Corlief](Corlief)
+## [Corlief](Corlief)
 
- [Corlief-frontend](Corlief-frontend)
+## [Corlief-frontend](Corlief-frontend)

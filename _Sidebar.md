@@ -4,7 +4,7 @@
 
 # Endpoints Tables
 
- [Endpoints](Endpoints)
+# [Endpoints](Endpoints)
 
 # Endpoints Usage
 

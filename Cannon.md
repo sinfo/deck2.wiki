@@ -3,3 +3,4 @@
 | Endpoint       | Method |
 |----------------|--------|
 | /sessions | GET    |
+| /api/events | GET |

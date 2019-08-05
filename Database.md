@@ -8,7 +8,7 @@
   themes: [String]
   id: Number, // ex: SINFO 26 has id 26
   teams: [Team],
-  packages: [{ template: Package, available: Boolean }], // templates
+  packages: [{ template: Package, public_name: String, available: Boolean }], // templates
   items: [{ item: Item, available: Number }],
   meetings: [Meeting],
   sessions: [Session]

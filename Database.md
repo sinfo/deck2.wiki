@@ -9,7 +9,7 @@
   id: Number, // ex: SINFO 26 has id 26
   teams: [Team],
   packages: [{ template: Package, public_name: String, available: Boolean }], // templates
-  items: [{ item: Item, available: Number }],
+  items: [Item],
   meetings: [Meeting],
   sessions: [Session]
 }

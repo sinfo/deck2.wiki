@@ -84,7 +84,7 @@
 ```javascript
 {
   name: String,
-  items: [{ item: Item, quantity: Number }],
+  items: [{ item: Item, quantity: Number, public: Boolean }],
   price: Number,
   vat: Number
 }

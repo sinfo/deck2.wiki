@@ -2,8 +2,8 @@
 
 | Endpoint       | Method |
 |----------------|--------|
-| /sessions | GET    |
-| /auth/login/ | GET    |
-| /companies | GET    |
-| /events | GET    |
-| /sessions | GET    |
+| /api/sessions | GET    |
+| /api/auth/login/ | GET    |
+| /api/companies | GET    |
+| /api/events | GET    |
+| /api/sessions | GET    |

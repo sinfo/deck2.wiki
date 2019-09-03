@@ -98,7 +98,7 @@
     proForma: Boolean,
     invoice: Boolean,
     receipt: Boolean,
-    payed: Boolean
+    paid: Boolean
   },
   employer: CompanyRep,
   value: Number, // €
